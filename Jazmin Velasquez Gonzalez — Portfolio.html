@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///Users/jazmingonzalez/Downloads/jazmin-portfolio%20(2).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jazmin Velasquez Gonzalez — Portfolio</title>
+<link href="./Jazmin Velasquez Gonzalez — Portfolio_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --charcoal: #1a1a1a;
+    --warm-gray: #8a8078;
+    --accent: #b8956a;
+    --light-gray: #e8e2d9;
+    --dark: #0d0d0d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Raleway', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+  /* PHOTO EDITOR OVERLAY */
+  #photo-editor {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85); z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  #photo-editor.hidden { display: none; }
+  .editor-box {
+    background: #1a1a1a; max-width: 700px; width: 100%;
+    border: 1px solid #333; padding: 2.5rem;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .editor-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .editor-sub {
+    font-size: 0.75rem; color: var(--warm-gray);
+    letter-spacing: 0.1em; margin-bottom: 2rem;
+  }
+  .photo-slot {
+    display: grid; grid-template-columns: 100px 1fr;
+    gap: 1rem; align-items: center;
+    padding: 1rem 0; border-bottom: 1px solid #2a2a2a;
+  }
+  .photo-slot:last-of-type { border-bottom: none; }
+  .slot-preview {
+    width: 100px; height: 70px; background: #2a2a2a;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; cursor: pointer; position: relative;
+    border: 2px dashed #444; transition: border-color 0.3s;
+  }
+  .slot-preview:hover { border-color: var(--accent); }
+  .slot-preview img { width: 100%; height: 100%; object-fit: cover; }
+  .slot-preview .slot-icon {
+    font-size: 1.5rem; color: #555;
+  }
+  .slot-info {}
+  .slot-name {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.3rem;
+  }
+  .slot-desc { font-size: 0.8rem; color: var(--warm-gray); margin-bottom: 0.5rem; }
+  .slot-btn {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    background: transparent; border: 1px solid #444; color: var(--cream);
+    padding: 0.4rem 1rem; cursor: pointer; transition: all 0.3s;
+  }
+  .slot-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .slot-btn.has-photo { border-color: var(--accent); color: var(--accent); }
+  .editor-close {
+    margin-top: 2rem; width: 100%; padding: 0.9rem;
+    background: var(--accent); color: white; border: none;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: opacity 0.3s;
+  }
+  .editor-close:hover { opacity: 0.85; }
+  .hidden-input { display: none; }
+
+  /* EDIT PHOTOS FAB */
+  #edit-fab {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 1000;
+    background: var(--accent); color: white;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.8rem 1.5rem; cursor: pointer; border: none;
+    font-family: 'Raleway', sans-serif;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  #edit-fab:hover { transform: translateY(-2px); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(245,240,232,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(138,128,120,0.2);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--charcoal); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm-gray); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--charcoal); }
+
+  /* HERO */
+  #hero { height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; overflow: hidden; }
+  .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 4rem 4rem 4rem 6rem; animation: fadeUp 1s ease both; }
+  .hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 5vw, 5.5rem); font-weight: 300; line-height: 1.05; color: var(--charcoal); margin-bottom: 0.3rem; }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-tagline { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-gray); margin: 1.5rem 0 2.5rem; line-height: 1.8; }
+  .hero-cta { display: inline-block; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--charcoal); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 4px; width: fit-content; transition: color 0.3s; }
+  .hero-cta:hover { color: var(--accent); }
+  .hero-image { position: relative; overflow: hidden; cursor: pointer; }
+  .hero-image-inner { width: 100%; height: 100%; }
+  .hero-image-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #2a2a2a 0%, #1a1614 50%, #3a3028 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .placeholder-icon { font-size: 2rem; opacity: 0.3; }
+  .placeholder-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.35); text-align: center; padding: 0 2rem; }
+  .placeholder-cta { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); opacity: 0.8; }
+
+  /* SECTIONS */
+  section { padding: 7rem 6rem; }
+  .section-label { font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 3.5vw, 3.5rem); font-weight: 300; line-height: 1.15; color: var(--charcoal); margin-bottom: 3rem; }
+  .divider { width: 60px; height: 1px; background: var(--accent); margin: 2rem 0; }
+
+  /* ABOUT */
+  #about { background: var(--charcoal); color: var(--cream); }
+  #about .section-title { color: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6rem; align-items: center; }
+  .about-text p { font-size: 1rem; line-height: 1.9; color: rgba(245,240,232,0.8); margin-bottom: 1.5rem; }
+  .about-text p strong { color: var(--accent); font-weight: 500; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .stat { border-top: 1px solid rgba(245,240,232,0.15); padding-top: 1.5rem; }
+  .stat-number { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.5); margin-top: 0.5rem; }
+  .languages { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+  .lang-tag { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; border: 1px solid rgba(245,240,232,0.3); color: rgba(245,240,232,0.7); padding: 0.4rem 1rem; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--cream); }
+  .exp-item { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; padding: 3rem 0; border-bottom: 1px solid var(--light-gray); }
+  .exp-item:first-child { border-top: 1px solid var(--light-gray); }
+  .exp-date { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-gray); }
+  .exp-company { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--charcoal); margin: 0.5rem 0 0.2rem; }
+  .exp-location { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--warm-gray); }
+  .exp-role { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; margin-top: 0.3rem; }
+  .exp-desc { font-size: 0.9rem; line-height: 1.85; color: #444; margin-bottom: 1rem; }
+  .exp-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tag { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; background: var(--light-gray); color: var(--warm-gray); padding: 0.3rem 0.8rem; }
+  .tag.highlight { background: var(--accent); color: white; }
+
+  /* CREATIVE */
+  #creative { background: #f0ebe0; }
+  .creative-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .creative-card { background: white; overflow: hidden; transition: transform 0.4s ease; }
+  .creative-card:hover { transform: translateY(-6px); }
+  .creative-card:nth-child(1) { grid-column: span 2; }
+  .creative-img { height: 220px; background: var(--light-gray); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; cursor: pointer; }  .creative-card:nth-child(1) .creative-img { height: 280px; }
+  .creative-img img { width: 100%; height: 100%; object-fit: cover; }
+  .creative-img .photo-placeholder { background: var(--light-gray); }
+  .creative-img .placeholder-text { color: var(--warm-gray); font-size: 0.85rem; }
+  .creative-img .placeholder-icon { color: var(--warm-gray); opacity: 0.4; }
+  .creative-img .placeholder-cta { color: var(--accent); }
+  .creative-info { padding: 1.5rem; }
+  .creative-category { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .creative-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--charcoal); }
+  .creative-desc { font-size: 0.8rem; color: var(--warm-gray); margin-top: 0.4rem; line-height: 1.6; }
+
+  /* CULTURE */
+  #culture { background: var(--dark); color: var(--cream); }
+  #culture .section-title { color: var(--cream); }
+  .culture-intro { font-size: 1rem; line-height: 1.9; color: rgba(245,240,232,0.7); max-width: 600px; margin-bottom: 3rem; }
+  .culture-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto; gap: 1rem; }
+  .culture-card { position: relative; overflow: hidden; background: #1a1a1a; }
+  .culture-card:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .culture-card:nth-child(2) { grid-column: span 2; }
+  .culture-img { height: 200px; background: #2a2520; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; position: relative; }
+  .culture-card:nth-child(1) .culture-img { height: 100%; min-height: 400px; }
+  .culture-card:nth-child(2) .culture-img { height: 200px; }
+  .culture-img img { width: 100%; height: 100%; object-fit: cover; }
+  .culture-img .photo-placeholder { background: #2a2520; }
+  .culture-img .placeholder-text { color: rgba(245,240,232,0.3); font-size: 0.85rem; }
+  .culture-info { padding: 1.2rem; }
+  .culture-place { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+  .culture-caption { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 300; color: var(--cream); }
+
+  /* SKILLS */
+  #skills { background: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .skill-group-title { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--light-gray); }
+  .skill-list { list-style: none; }
+  .skill-list li { font-size: 0.85rem; color: var(--charcoal); padding: 0.4rem 0; border-bottom: 1px solid var(--light-gray); display: flex; align-items: center; gap: 0.5rem; }
+  .skill-list li::before { content: ''; width: 4px; height: 4px; background: var(--accent); flex-shrink: 0; }
+
+  /* EDUCATION */
+  #education { background: #f0ebe0; }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .edu-card { padding: 2.5rem; border: 1px solid var(--light-gray); background: white; }
+  .edu-degree { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--charcoal); margin-bottom: 0.5rem; }
+  .edu-school { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .edu-date { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--warm-gray); margin-bottom: 1rem; }
+  .edu-note { font-size: 0.85rem; line-height: 1.7; color: #555; }
+  .honor-badge { display: inline-block; margin-top: 1rem; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; background: var(--accent); color: white; padding: 0.3rem 0.8rem; }
+
+  /* COMMUNITY */
+  #community { background: var(--charcoal); color: var(--cream); }
+  #community .section-title { color: var(--cream); }
+  .community-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .community-card { border-top: 1px solid rgba(245,240,232,0.15); padding-top: 2rem; }
+  .community-img { height: 200px; background: #2a2a2a; overflow: hidden; cursor: pointer; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; position: relative; }
+  .community-img img { width: 100%; height: 100%; object-fit: cover; }
+  .community-img .photo-placeholder { background: #2a2a2a; }
+  .community-img .placeholder-text { color: rgba(245,240,232,0.3); }
+  .community-role { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .community-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; color: var(--cream); margin-bottom: 0.8rem; }
+  .community-desc { font-size: 0.9rem; line-height: 1.8; color: rgba(245,240,232,0.7); }
+
+  /* CONTACT */
+  #contact { background: var(--charcoal); color: var(--cream); text-align: center; padding: 8rem 6rem; }
+  #contact .section-title { color: var(--cream); font-size: clamp(2.5rem,4vw,4.5rem); }
+  .contact-sub { font-size: 0.85rem; color: rgba(245,240,232,0.5); letter-spacing: 0.1em; margin-bottom: 3rem; }
+  .contact-links { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-top: 2rem; }
+  .contact-link { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 3px; transition: border-color 0.3s; }
+  .contact-link:hover { border-color: var(--accent); }
+
+  footer { background: var(--dark); padding: 2rem 6rem; display: flex; justify-content: space-between; align-items: center; }
+  footer span { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.3); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(25px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; height: auto; }
+    .hero-text { padding: 6rem 1.5rem 3rem; order: 2; }
+    .hero-image { height: 55vh; order: 1; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .edu-grid, .community-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .creative-grid { grid-template-columns: 1fr; }
+    .creative-card:nth-child(1) { grid-column: span 1; }
+    .culture-grid { grid-template-columns: 1fr 1fr; }
+    .culture-card:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .culture-card:nth-child(2) { grid-column: span 2; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    #edit-fab { bottom: 1rem; right: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PHOTO EDITOR OVERLAY -->
+<div id="photo-editor" class="hidden">
+  <div class="editor-box">
+    <h2 class="editor-title">Add Your Photos</h2>
+    <p class="editor-sub">Click any preview box or the button to upload a photo from your phone or computer. Your photos stay on your device — nothing is uploaded anywhere.</p>
+
+    <div class="photo-slot">
+      <div class="slot-preview" onclick="triggerUpload(&#39;hero&#39;)">
+        <span class="slot-icon">🖼</span>
+      </div>
+      <div class="slot-info">
+        <div class="slot-name">Hero / Main Photo</div>
+        <div class="slot-desc">Your black &amp; white Eiffel Tower photo — the first thing people see</div>
+        <button class="slot-btn" onclick="triggerUpload(&#39;hero&#39;)">Choose photo</button>
+      </div>
+    </div>
+
+    <div class="photo-slot">
+      <div class="slot-preview" onclick="triggerUpload(&#39;waynetv&#39;)">
+        <span class="slot-icon">🎥</span>
+      </div>
+      <div class="slot-info">
+        <div class="slot-name">Wayne TV / Public Affairs</div>
+        <div class="slot-desc">Behind-the-scenes at Wayne TV or Board of Commissioners</div>
+        <button class="slot-btn" onclick="triggerUpload(&#39;waynetv&#39;)">Choose photo</button>
+      </div>
+    </div>
+
+    <div class="photo-slot">
+      <div class="slot-preview" onclick="triggerUpload(&#39;design&#39;)">
+        <span class="slot-icon">🎨</span>
+      </div>
+      <div class="slot-info">
+        <div class="slot-name">Design / Canva Work</div>
+        <div class="slot-desc">A screenshot or sample of your design/content work</div>
+        <button class="slot-btn" onclick="triggerUpload(&#39;design&#39;)">Choose photo</button>
+      </div>
+    </div>
+
+    <div class="photo-slot">
+      <div class="slot-preview" onclick="triggerUpload(&#39;photography&#39;)">
+        <span class="slot-icon">📷</span>
+      </div>
+      <div class="slot-info">
+        <div class="slot-name">Photography Sample</div>
+        <div class="slot-desc">One of your photos that was published on a website</div>
+        <button class="slot-btn" onclick="triggerUpload(&#39;photography&#39;)">Choose photo</button>
+      </div>
+    </div>
+
+    <div class="photo-slot">
+      <div class="slot-preview" onclick="triggerUpload(&#39;paris-main&#39;)">
+        <span class="slot-icon">🗼</span>
+      </div>
+      <div class="slot-info">
+        <div class="slot-name">Paris — Large Feature</div>
+        <div class="slot-desc">Your B&amp;W Eiffel Tower photo (culture section, big tile)</div>
+        <button class="slot-btn" onclick="triggerUpload(&#39;paris-main&#39;)">Choose photo</button>
+      </div>
+    </div>
+
+    <div class="photo-slot">
+      <div class="slot-preview" onclick="triggerUpload(&#39;dior&#39;)">
+        <span class="slot-icon">👗</span>
+      </div>
+      <div class="slot-info">
+        <div class="slot-name">Dior Gallery / Fashion</div>
+        <div class="slot-desc">Aesthetic photo from the Dior museum in Paris</div>
+        <button class="slot-btn" onclick="triggerUpload(&#39;dior&#39;)">Choose photo</button>
+      </div>
+    </div>
+
+    <div class="photo-slot">
+      <div class="slot-preview" onclick="triggerUpload(&#39;mexico&#39;)">
+        <span class="slot-icon">🌎</span>
+      </div>
+      <div class="slot-info">
+        <div class="slot-name">Mexico — Roots</div>
+        <div class="slot-desc">Teotihuacan, CDMX, or a photo from your time living there</div>
+        <button class="slot-btn" onclick="triggerUpload(&#39;mexico&#39;)">Choose photo</button>
+      </div>
+    </div>
+
+    <div class="photo-slot">
+      <div class="slot-preview" onclick="triggerUpload(&#39;portrait&#39;)">
+        <span class="slot-icon">✨</span>
+      </div>
+      <div class="slot-info">
+        <div class="slot-name">Personal Portrait</div>
+        <div class="slot-desc">A portrait of you — pink background, Mexico, or Paris</div>
+        <button class="slot-btn" onclick="triggerUpload(&#39;portrait&#39;)">Choose photo</button>
+      </div>
+    </div>
+
+    <div class="photo-slot">
+      <div class="slot-preview" onclick="triggerUpload(&#39;wages&#39;)">
+        <span class="slot-icon">🧒</span>
+      </div>
+      <div class="slot-info">
+        <div class="slot-name">WAGES Head Start</div>
+        <div class="slot-desc">A photo from volunteering with children at WAGES</div>
+        <button class="slot-btn" onclick="triggerUpload(&#39;wages&#39;)">Choose photo</button>
+      </div>
+    </div>
+
+    <div class="photo-slot">
+      <div class="slot-preview" onclick="triggerUpload(&#39;phi&#39;)">
+        <span class="slot-icon">🎓</span>
+      </div>
+      <div class="slot-info">
+        <div class="slot-name">Phi Theta Kappa / WCC</div>
+        <div class="slot-desc">Graduation, honor society, or campus photo</div>
+        <button class="slot-btn" onclick="triggerUpload(&#39;phi&#39;)">Choose photo</button>
+      </div>
+    </div>
+
+    <button class="editor-close" onclick="closeEditor()">Done — View My Portfolio</button>
+  </div>
+</div>
+
+<!-- Hidden file inputs for each slot -->
+<input type="file" accept="image/*" class="hidden-input" id="input-hero" onchange="loadPhoto(this,&#39;hero&#39;)">
+<input type="file" accept="image/*" class="hidden-input" id="input-waynetv" onchange="loadPhoto(this,&#39;waynetv&#39;)">
+<input type="file" accept="image/*" class="hidden-input" id="input-design" onchange="loadPhoto(this,&#39;design&#39;)">
+<input type="file" accept="image/*" class="hidden-input" id="input-photography" onchange="loadPhoto(this,&#39;photography&#39;)">
+<input type="file" accept="image/*" class="hidden-input" id="input-paris-main" onchange="loadPhoto(this,&#39;paris-main&#39;)">
+<input type="file" accept="image/*" class="hidden-input" id="input-dior" onchange="loadPhoto(this,&#39;dior&#39;)">
+<input type="file" accept="image/*" class="hidden-input" id="input-mexico" onchange="loadPhoto(this,&#39;mexico&#39;)">
+<input type="file" accept="image/*" class="hidden-input" id="input-portrait" onchange="loadPhoto(this,&#39;portrait&#39;)">
+<input type="file" accept="image/*" class="hidden-input" id="input-wages" onchange="loadPhoto(this,&#39;wages&#39;)">
+<input type="file" accept="image/*" class="hidden-input" id="input-phi" onchange="loadPhoto(this,&#39;phi&#39;)">
+
+<!-- EDIT FAB -->
+<button id="edit-fab" onclick="openEditor()">✦ Edit Photos</button>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="file:///Users/jazmingonzalez/Downloads/jazmin-portfolio%20(2).html#">JVG</a>
+  <ul class="nav-links">
+    <li><a href="file:///Users/jazmingonzalez/Downloads/jazmin-portfolio%20(2).html#about">About</a></li>
+    <li><a href="file:///Users/jazmingonzalez/Downloads/jazmin-portfolio%20(2).html#experience">Experience</a></li>
+    <li><a href="file:///Users/jazmingonzalez/Downloads/jazmin-portfolio%20(2).html#creative">Creative</a></li>
+    <li><a href="file:///Users/jazmingonzalez/Downloads/jazmin-portfolio%20(2).html#culture">Culture</a></li>
+    <li><a href="file:///Users/jazmingonzalez/Downloads/jazmin-portfolio%20(2).html#community">Community</a></li>
+    <li><a href="file:///Users/jazmingonzalez/Downloads/jazmin-portfolio%20(2).html#skills">Skills</a></li>
+    <li><a href="file:///Users/jazmingonzalez/Downloads/jazmin-portfolio%20(2).html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Portfolio — Jazmin Velasquez Gonzalez</p>
+    <h1 class="hero-name">Jazmin<br><em>Velasquez</em><br>Gonzalez</h1>
+    <p class="hero-tagline">Marketing Operations &nbsp;·&nbsp; Business Analytics<br>Supply Chain &nbsp;·&nbsp; Public Affairs &nbsp;·&nbsp; Creative Media</p>
+    <a href="file:///Users/jazmingonzalez/Downloads/jazmin-portfolio%20(2).html#about" class="hero-cta">Explore my work</a>
+  </div>
+  <div class="hero-image" onclick="triggerUpload(&#39;hero&#39;)" id="hero-img-wrap">
+    <div class="hero-image-inner" id="hero-display">
+      <div class="photo-placeholder">
+        <span class="placeholder-icon">🖼</span>
+        <p class="placeholder-text">Your black &amp; white<br>Eiffel Tower photo</p>
+        <p class="placeholder-cta">Tap to add photo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-in visible">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Business professional.<br>Storyteller. Operator.</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm <strong>Jazmin</strong> — an early-career business professional from Goldsboro, NC, currently studying Business Administration at <strong>East Carolina University</strong> with a focus on Marketing and Supply Chain.</p>
+        <p>I've lived and studied across three countries. I spent three years in <strong>Mexico</strong> for middle school, fully immersed in the culture and language that shaped who I am. I earned my associate's degree in North Carolina, and most recently studied abroad in <strong>France</strong> — taking classes in Tours and Paris, networking with executives, and observing international business firsthand.</p>
+        <p>I don't fit neatly into one box — and I think that's a strength. I've managed inventory for a pickle company, run marketing campaigns for a tech firm, produced media for local government, volunteered in early childhood classrooms, and staffed a Mr. Beast production event. Every role has made me sharper.</p>
+        <div class="languages">
+          <span class="lang-tag">English</span>
+          <span class="lang-tag">Spanish</span>
+          <span class="lang-tag">French (working)</span>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Countries lived &amp; studied in</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">1K+</div>
+          <div class="stat-label">Weekly mailers executed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3.7+</div>
+          <div class="stat-label">GPA — Phi Theta Kappa</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Industries &amp; sectors</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="fade-in visible">
+    <p class="section-label">Professional Experience</p>
+    <h2 class="section-title">Where I've shown up<br>and what I did there</h2>
+  </div>
+  <div class="fade-in visible">
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Oct 2025 — Present</div>
+        <div class="exp-company">Geographic Technologies Group</div>
+        <div class="exp-location">Goldsboro, NC</div>
+      </div>
+      <div>
+        <div class="exp-role">Marketing Operations Assistant</div>
+        <p class="exp-desc">Execute large-scale marketing campaigns distributing 1,000+ weekly mailers to government and corporate clients. Manage 10–15 monthly campaigns through data-driven targeting and fulfillment coordination. Maintain HubSpot CRM with 500+ contact records and support LinkedIn-based prospecting strategies.</p>
+        <div class="exp-tags"><span class="tag highlight">HubSpot CRM</span><span class="tag">Campaign Management</span><span class="tag">Data Targeting</span><span class="tag">LinkedIn Outreach</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Jun — Aug 2025</div>
+        <div class="exp-company">Wayne County Government</div>
+        <div class="exp-location">Goldsboro, NC</div>
+      </div>
+      <div>
+        <div class="exp-role">Public Affairs Intern</div>
+        <p class="exp-desc">Contributed to 5+ local community projects. Produced and edited visual content for official publications, meetings, and digital platforms. Worked behind the scenes for Board of Commissioners meetings and Wayne TV interview productions. Coordinated workflows across multiple departments.</p>
+        <div class="exp-tags"><span class="tag highlight">Wayne TV</span><span class="tag">Visual Content</span><span class="tag">Public Affairs</span><span class="tag">Community Engagement</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Apr — Aug 2024</div>
+        <div class="exp-company">Mt. Olive Pickle Company</div>
+        <div class="exp-location">Mount Olive, NC</div>
+      </div>
+      <div>
+        <div class="exp-role">Inventory Control Intern</div>
+        <p class="exp-desc">Monitored inventory across 20+ tanks with 100% accuracy. Performed cycle counts, shrink analysis, and FIFO compliance. Operated forklifts and managed crop receiving and scale house reporting — integrating hands-on operations with administrative precision.</p>
+        <div class="exp-tags"><span class="tag highlight">Inventory Control</span><span class="tag">FIFO Compliance</span><span class="tag">Forklift Certified</span><span class="tag">Supply Chain</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Jan 2023 — Mar 2024</div>
+        <div class="exp-company">Tropicana Supermarket</div>
+        <div class="exp-location">Goldsboro, NC</div>
+      </div>
+      <div>
+        <div class="exp-role">Customer Service Representative</div>
+        <p class="exp-desc">Managed $5K–$8K in nightly deposits with zero discrepancies. Trained new employees and maintained inventory organization. Delivered high-accuracy financial services in a compliance-driven environment.</p>
+        <div class="exp-tags"><span class="tag">Cash Control</span><span class="tag">Employee Training</span><span class="tag">Compliance</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">One-time event</div>
+        <div class="exp-company">ATN Staffing × Yondr</div>
+        <div class="exp-location">Mr. Beast Production</div>
+      </div>
+      <div>
+        <div class="exp-role">Event Production Staff</div>
+        <p class="exp-desc">Staffed a high-profile production event for a Mr. Beast shoot through ATN Staffing, using Yondr phone-locking technology. Managed event logistics and protocol in a fast-paced, large-scale environment.</p>
+        <div class="exp-tags"><span class="tag highlight">Event Production</span><span class="tag">Yondr</span><span class="tag">High-Profile Event</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CREATIVE WORK -->
+<section id="creative">
+  <div class="fade-in visible">
+    <p class="section-label">Creative Work</p>
+    <h2 class="section-title">Media, design &amp;<br>behind the scenes</h2>
+  </div>
+  <div class="creative-grid fade-in visible">
+
+    <div class="creative-card">
+      <div class="creative-img" onclick="triggerUpload(&#39;waynetv&#39;)">
+        <div id="waynetv-display" class="photo-placeholder" style="width:100%;height:100%">
+          <span class="placeholder-icon">🎥</span>
+          <p class="placeholder-text">Wayne TV / Board of Commissioners photo</p>
+          <p class="placeholder-cta">Tap to add</p>
+        </div>
+      </div>
+      <div class="creative-info">
+        <p class="creative-category">Broadcast &amp; Public Affairs</p>
+        <h3 class="creative-title">Wayne TV &amp; Government Media</h3>
+        <p class="creative-desc">Behind-the-scenes support for Wayne County Board of Commissioners meetings and Wayne TV interview productions. Visual content used in official county publications.</p>
+      </div>
+    </div>
+
+    <div class="creative-card">
+      <div class="creative-img" onclick="triggerUpload(&#39;design&#39;)">
+        <div id="design-display" class="photo-placeholder" style="width:100%;height:100%">
+          <span class="placeholder-icon">🎨</span>
+          <p class="placeholder-text">Canva / Adobe design sample</p>
+          <p class="placeholder-cta">Tap to add</p>
+        </div>
+      </div>
+      <div class="creative-info">
+        <p class="creative-category">Design &amp; Digital Media</p>
+        <h3 class="creative-title">Canva &amp; Adobe Content</h3>
+        <p class="creative-desc">Campaign visuals, social graphics, and digital content using Canva, Adobe Express, Photoshop, and Lightroom.</p>
+      </div>
+    </div>
+
+    <div class="creative-card">
+      <div class="creative-img" onclick="triggerUpload(&#39;photography&#39;)">
+        <div id="photography-display" class="photo-placeholder" style="width:100%;height:100%">
+          <span class="placeholder-icon">📷</span>
+          <p class="placeholder-text">Published photography sample</p>
+          <p class="placeholder-cta">Tap to add</p>
+        </div>
+      </div>
+      <div class="creative-info">
+        <p class="creative-category">Photography</p>
+        <h3 class="creative-title">Published Photography</h3>
+        <p class="creative-desc">Photos taken and published to an official website. Documentary and editorial style shooting at events, programs, and community settings.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CULTURE & TRAVEL -->
+<section id="culture">
+  <div class="fade-in visible">
+    <p class="section-label">Culture &amp; Global Experience</p>
+    <h2 class="section-title">Where I come from.<br>Where I've been.</h2>
+    <p class="culture-intro">My story spans three countries. I grew up between the U.S. and Mexico — spending my middle school years fully immersed in Mexican culture and education. I came back to the States at 16, built my academic record here, and then took it a step further with a study abroad in France. These aren't trips. They're the foundation of how I think, communicate, and connect.</p>
+  </div>
+  <div class="culture-grid fade-in visible">
+
+    <div class="culture-card">
+      <div class="culture-img" onclick="triggerUpload(&#39;paris-main&#39;)">
+        <div id="paris-main-display" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#2a2520">
+          <div class="photo-placeholder" style="background:transparent">
+            <span class="placeholder-icon" style="color:rgba(255,255,255,0.3)">🗼</span>
+            <p class="placeholder-text">Your B&amp;W Eiffel Tower photo<br>(large feature)</p>
+            <p class="placeholder-cta">Tap to add</p>
+          </div>
+        </div>
+      </div>
+      <div class="culture-info">
+        <p class="culture-place">Paris &amp; Tours, France — Study Abroad 2025</p>
+        <p class="culture-caption">Cross-cultural business program. Networked with executives and attended Euroleague games and the Louvre. Visited the Dior gallery.</p>
+      </div>
+    </div>
+
+    <div class="culture-card">
+      <div class="culture-img" onclick="triggerUpload(&#39;dior&#39;)">
+        <div id="dior-display" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#2a2520">
+          <div class="photo-placeholder" style="background:transparent">
+            <span class="placeholder-icon" style="color:rgba(255,255,255,0.3)">👗</span>
+            <p class="placeholder-text">Dior Gallery photo</p>
+            <p class="placeholder-cta">Tap to add</p>
+          </div>
+        </div>
+      </div>
+      <div class="culture-info">
+        <p class="culture-place">Musée Christian Dior — Paris</p>
+        <p class="culture-caption">Fashion, art, and design as a lens for marketing and aesthetics.</p>
+      </div>
+    </div>
+
+    <div class="culture-card">
+      <div class="culture-img" onclick="triggerUpload(&#39;mexico&#39;)">
+        <div id="mexico-display" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#2a2520">
+          <div class="photo-placeholder" style="background:transparent">
+            <span class="placeholder-icon" style="color:rgba(255,255,255,0.3)">🌎</span>
+            <p class="placeholder-text">Mexico photo</p>
+            <p class="placeholder-cta">Tap to add</p>
+          </div>
+        </div>
+      </div>
+      <div class="culture-info">
+        <p class="culture-place">México — Lived 3 Years (Middle School)</p>
+        <p class="culture-caption">Not a trip — a formative chapter. Bilingual from the ground up.</p>
+      </div>
+    </div>
+
+    <div class="culture-card">
+      <div class="culture-img" onclick="triggerUpload(&#39;portrait&#39;)">
+        <div id="portrait-display" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#2a2520">
+          <div class="photo-placeholder" style="background:transparent">
+            <span class="placeholder-icon" style="color:rgba(255,255,255,0.3)">✨</span>
+            <p class="placeholder-text">Personal portrait</p>
+            <p class="placeholder-cta">Tap to add</p>
+          </div>
+        </div>
+      </div>
+      <div class="culture-info">
+        <p class="culture-place">Personal — Identity</p>
+        <p class="culture-caption">Trilingual, bicultural, and always showing up fully.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="fade-in visible">
+    <p class="section-label">Community &amp; Leadership</p>
+    <h2 class="section-title">Giving back &amp;<br>showing up for others</h2>
+  </div>
+  <div class="community-grid fade-in visible">
+
+    <div class="community-card">
+      <div class="community-img" onclick="triggerUpload(&#39;wages&#39;)">
+        <div id="wages-display" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">
+          <div class="photo-placeholder" style="background:transparent">
+            <span class="placeholder-icon" style="color:rgba(255,255,255,0.3)">🧒</span>
+            <p class="placeholder-text">WAGES Head Start photo</p>
+            <p class="placeholder-cta">Tap to add</p>
+          </div>
+        </div>
+      </div>
+      <div class="community-role">Volunteer — Aug 2024 · Jun 2025</div>
+      <div class="community-title">WAGES Head Start Program</div>
+      <p class="community-desc">Supervised 15–20 children during classroom activities, outdoor play, and field trips. Assisted teachers with preparation, cleanup, and event support. Showed up consistently for a program that invests in children's earliest years — because community starts there.</p>
+    </div>
+
+    <div class="community-card">
+      <div class="community-img" onclick="triggerUpload(&#39;phi&#39;)">
+        <div id="phi-display" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">
+          <div class="photo-placeholder" style="background:transparent">
+            <span class="placeholder-icon" style="color:rgba(255,255,255,0.3)">🎓</span>
+            <p class="placeholder-text">PTK / WCC graduation photo</p>
+            <p class="placeholder-cta">Tap to add</p>
+          </div>
+        </div>
+      </div>
+      <div class="community-role">Member — Nov 2024 · May 2025</div>
+      <div class="community-title">Phi Theta Kappa Honor Society</div>
+      <p class="community-desc">Earned membership in the international honor society for top community college scholars with a 3.7+ GPA. Engaged in service-based campus initiatives and academic leadership development. Also recognized as one of WCC's top 1% students — <em>Who's Who Among Students</em> award.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in visible">
+    <p class="section-label">Skills &amp; Tools</p>
+    <h2 class="section-title">What I bring<br>to the table</h2>
+  </div>
+  <div class="skills-grid fade-in visible">
+    <div class="skill-group">
+      <div class="skill-group-title">Data &amp; Analytics</div>
+      <ul class="skill-list">
+        <li>Excel (Pivot Tables, VLOOKUP)</li>
+        <li>Data cleaning &amp; reporting</li>
+        <li>Workflow optimization</li>
+        <li>Tableau (in progress)</li>
+        <li>AI tools for automation</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Marketing &amp; CRM</div>
+      <ul class="skill-list">
+        <li>HubSpot CRM</li>
+        <li>Campaign management</li>
+        <li>Lead generation</li>
+        <li>Mail merge &amp; outreach</li>
+        <li>LinkedIn prospecting</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Creative &amp; Media</div>
+      <ul class="skill-list">
+        <li>Canva &amp; Adobe Express</li>
+        <li>Photoshop &amp; Lightroom</li>
+        <li>Photography</li>
+        <li>Video editing (basic)</li>
+        <li>Visual content creation</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Operations</div>
+      <ul class="skill-list">
+        <li>Inventory control &amp; FIFO</li>
+        <li>Forklift certified</li>
+        <li>Scale house operations</li>
+        <li>High-volume workflow mgmt</li>
+        <li>Cross-functional coordination</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="fade-in visible">
+    <p class="section-label">Education — 3 Countries</p>
+    <h2 class="section-title">Academic foundation</h2>
+  </div>
+  <div class="edu-grid fade-in visible">
+    <div class="edu-card">
+      <div class="edu-school">East Carolina University</div>
+      <div class="edu-degree">B.S. Business Administration<br>Marketing &amp; Supply Chain</div>
+      <div class="edu-date">May 2025 — Present · Greenville, NC</div>
+      <p class="edu-note">Coursework in supply chain management, marketing, and data analysis. Study abroad in Tours &amp; Paris, France — cross-cultural business program with executive networking and international sports business exposure at the Euroleague.</p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-school">Wayne Community College</div>
+      <div class="edu-degree">A.A.S. Criminal Justice<br>&amp; Forensic Science</div>
+      <div class="edu-date">Aug 2023 — May 2025 · Goldsboro, NC</div>
+      <p class="edu-note">Graduated with a 3.7+ GPA. Completed forensic science lab practicals and investigative coursework. Selected as one of the top 1% of students — <em>Who's Who Among Students at WCC</em>.</p>
+      <span class="honor-badge">Phi Theta Kappa Honor Society</span>
+    </div>
+    <div class="edu-card" style="grid-column: span 2;">
+      <div class="edu-school">Middle School — México</div>
+      <div class="edu-degree">Three Years Lived &amp; Educated in Mexico</div>
+      <div class="edu-date">Approx. Ages 12–15 · México</div>
+      <p class="edu-note">Moved to Mexico at age 12 and completed middle school there over three years — fully immersed in Spanish-language education, culture, and community. Returned to the U.S. at nearly 16. This experience is the foundation of my bilingual fluency, cultural competency, and adaptability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-in visible">
+    <p class="section-label">Let's Connect</p>
+    <h2 class="section-title">Get in touch</h2>
+    <p class="contact-sub">Open to internships, full-time roles, freelance projects &amp; collaborations</p>
+    <div class="divider" style="margin: 0 auto 2rem;"></div>
+    <div class="contact-links">
+      <a href="mailto:jazminvgonzalez21@gmail.com" class="contact-link">jazminvgonzalez21@gmail.com</a>
+      <a href="tel:4707366494" class="contact-link">(470) 736-6494</a>
+      <a href="https://linkedin.com/in/jazmin-velasquez-a0110b281" target="_blank" class="contact-link">LinkedIn</a>
+    </div>
+    <p style="margin-top:3rem;font-size:0.7rem;letter-spacing:0.1em;color:rgba(245,240,232,0.3);">Goldsboro, NC &nbsp;·&nbsp; Open to remote &amp; relocation</p>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Jazmin Velasquez Gonzalez</span>
+  <span>Built for ambition</span>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Photo editor
+  function openEditor() { document.getElementById('photo-editor').classList.remove('hidden'); }
+  function closeEditor() { document.getElementById('photo-editor').classList.add('hidden'); }
+
+  function triggerUpload(slot) {
+    document.getElementById('input-' + slot).click();
+  }
+
+  function loadPhoto(input, slot) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    const url = URL.createObjectURL(file);
+
+    // The img style that always fills & crops correctly
+    const imgStyle = 'width:100%;height:100%;object-fit:cover;object-position:center;display:block;position:absolute;top:0;left:0;';
+
+    // Update the display element in the page
+    const displayEl = document.getElementById(slot + '-display');
+    if (displayEl) {
+      // Make the container a positioned box so absolute img fills it
+      displayEl.style.position = 'relative';
+      displayEl.style.overflow = 'hidden';
+      displayEl.style.width = '100%';
+      displayEl.style.height = '100%';
+      displayEl.innerHTML = '<img src="' + url + '" style="' + imgStyle + '">';
+    }
+
+    // Special case: hero wrapper also needs position:relative
+    if (slot === 'hero') {
+      const heroDisplay = document.getElementById('hero-display');
+      if (heroDisplay) {
+        heroDisplay.style.position = 'relative';
+        heroDisplay.style.overflow = 'hidden';
+        heroDisplay.style.width = '100%';
+        heroDisplay.style.height = '100%';
+        heroDisplay.innerHTML = '<img src="' + url + '" style="' + imgStyle + '">';
+      }
+    }
+
+    // Update preview thumbnail in editor
+    const preview = document.querySelector('.slot-preview[onclick="triggerUpload(\'' + slot + '\')"]');
+    if (preview) {
+      preview.style.position = 'relative';
+      preview.style.overflow = 'hidden';
+      preview.innerHTML = '<img src="' + url + '" style="' + imgStyle + '">';
+    }
+    // Mark button as done
+    const slotRow = document.querySelector('.photo-slot:has([onclick="triggerUpload(\'' + slot + '\')"])');
+    const btn = slotRow ? slotRow.querySelector('.slot-btn') : null;
+    if (btn) { btn.textContent = '✓ Photo added'; btn.classList.add('has-photo'); }
+  }
+</script>
+
+
+</body></html>
